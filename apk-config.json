@@ -1,0 +1,17 @@
+{
+  "app_name": "Book Quiz",
+  "package_name": "com.bookquiz.app",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "url": "http://localhost:4002",
+  "orientation": "portrait",
+  "fullscreen": false,
+  "display": "standalone",
+  "theme_color": "#38bdf8",
+  "background_color": "#667eea",
+  "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2338bdf8'/%3E%3Ctext x='50' y='65' text-anchor='middle' font-size='50' fill='white'%3E📚%3C/text%3E%3C/svg%3E",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE"
+  ]
+}

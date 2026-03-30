@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Quiz - Teste sua Compreensão de Leitura</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela Principal -->
+    <div id="homeScreen" class="screen active">
+        <div class="container">
+            <header class="main-header">
+                <h1>📚 Book Quiz</h1>
+                <p>Teste sua compreensão de leitura com quiz inteligentes</p>
+            </header>
+
+            <main>
+                <section class="books-section">
+                    <h2>Selecione um Livro</h2>
+                    <div id="booksList" class="books-grid">
+                        <!-- Livros serão carregados aqui -->
+                    </div>
+                </section>
+
+                <section class="info-section">
+                    <div class="quiz-info">
+                        <h3>Como Funciona</h3>
+                        <ul>
+                            <li>🎯 <strong>50 perguntas</strong> aleatórias por quiz</li>
+                            <li>⭐ <strong>90% de acerto</strong> para ser aprovado</li>
+                            <li>🌟 <strong>1 estrela</strong> a cada 5 acertos consecutivos</li>
+                            <li>📝 <strong>Explicação</strong> em respostas incorretas</li>
+                            <li>🔄 <strong>Perguntas sempre diferentes</strong> a cada tentativa</li>
+                        </ul>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Tela do Quiz -->
+    <div id="quizScreen" class="screen">
+        <div class="container">
+            <header class="quiz-header">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="questionNumber">1/50</span>
+                </div>
+                <div class="quiz-stats">
+                    <div class="stat">
+                        <span class="stat-label">Tempo:</span>
+                        <span id="timer">00:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Estrelas:</span>
+                        <span id="stars">⭐ 0</span>
+                    </div>
+                    <div class="stat hidden">
+                        <span class="stat-label">Consecutivos:</span>
+                        <span id="consecutive">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="quiz-main">
+                <div class="question-card">
+                    <h2 id="questionText">Carregando pergunta...</h2>
+                    <div id="optionsContainer" class="options-container">
+                        <!-- Opções serão carregadas aqui -->
+                    </div>
+                    
+                    <div id="contextPanel" class="context-panel">
+                        <h4>❌ Explicação</h4>
+                        <p id="contextText"></p>
+                        <p class="reference" id="referenceText"></p>
+                    </div>
+                    
+                    <button id="submitButton" class="btn btn-primary">Submeter Resposta</button>
+                    <button id="nextButton" class="btn btn-primary" style="display: none;">Próxima</button>
+                </div>
+            </main>
+
+            <button id="quitQuiz" class="btn btn-secondary quit-btn">Sair do Quiz</button>
+        </div>
+    </div>
+
+    <!-- Tela de Resultados -->
+    <div id="resultsScreen" class="screen">
+        <div class="container">
+            <header class="results-header">
+                <h1>📊 Resultados do Quiz</h1>
+            </header>
+
+            <main class="results-main">
+                <div class="results-summary">
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="finalScore">0%</span>
+                        </div>
+                        <h2 id="passStatus">Aprovado!</h2>
+                        <div class="stats-row">
+                            <div class="stat">
+                                <span class="value" id="correctCount">0</span>
+                                <span class="label">Corretas</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="totalCount">50</span>
+                                <span class="label">Total</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="finalStars">⭐ 0</span>
+                                <span class="label">Estrelas</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="timeSpent">0min</span>
+                                <span class="label">Tempo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-details">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="summary">Resumo</button>
+                        <button class="tab-btn" data-tab="details">Detalhes</button>
+                        <button class="tab-btn" data-tab="incorrect">Incorretas</button>
+                    </div>
+
+                    <div class="tab-content active" id="summaryTab">
+                        <p class="summary-text" id="summaryMessage"></p>
+                    </div>
+
+                    <div class="tab-content" id="detailsTab">
+                        <div id="detailedResults" class="detailed-results">
+                            <!-- Resultados detalhados aqui -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="incorrectTab">
+                        <div id="incorrectAnswers" class="incorrect-answers">
+                            <!-- Respostas incorretas com explicações -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="retryQuiz" class="btn btn-primary">Tentar Novamente</button>
+                    <button id="backToHome" class="btn btn-secondary">Voltar ao Início</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Star Animation Overlay -->
+    <div id="starOverlay" class="star-overlay">
+        <div class="star-animation">
+            <span class="star-icon">⭐</span>
+            <span class="star-text">Ganhou uma Estrela!</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Carregando quiz...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

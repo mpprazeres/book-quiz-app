@@ -1,0 +1,48 @@
+{
+  "name": "book-quiz-app",
+  "version": "1.0.0",
+  "description": "A Progressive Web App for testing reading comprehension through intelligent book quizzes",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "nodemon server/app.js",
+    "init-db": "node server/init-database.js",
+    "import-books": "node scripts/import-books.js",
+    "generate-questions": "node scripts/generate-questions-from-list.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/cli": "^8.3.0",
+    "@capacitor/core": "^8.3.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-session": "^1.19.0",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "quiz",
+    "books", 
+    "education",
+    "reading-comprehension",
+    "PWA",
+    "mobile",
+    "progressive-web-app",
+    "literature", 
+    "learning",
+    "gamification"
+  ],
+  "author": "Marco Prazeres",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mprazeres/book-quiz-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mprazeres/book-quiz-app/issues"
+  },
+  "homepage": "https://github.com/mprazeres/book-quiz-app#readme",
+  "license": "MIT"
+}

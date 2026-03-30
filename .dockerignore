@@ -1,0 +1,39 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+.env
+.nyc_output
+coverage
+.cache
+.DS_Store
+.vscode
+.idea
+
+# Development files
+*.md
+!README.md
+docs/
+
+# Logs
+logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+
+# Database files (will be created at runtime)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Personal data
+personal-library/
+user-data/
+*.personal.*
+
+# Temporary files
+temp/

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your reading comprehension with intelligent quizzes on books you've read">
+    <meta name="theme-color" content="#38bdf8">
+    <title>📚 Book Quiz - Reading Comprehension</title>
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BookQuiz">
+    
+    <!-- Preload critical CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with user info -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>📚 Book Quiz</h1>
+                <div class="user-info">
+                    <span class="user-stats" id="user-stats">
+                        ⭐ <span id="total-stars">0</span> estrelas • 
+                        🏆 <span id="quizzes-passed">0</span> aprovado(s)
+                    </span>
+                    <button class="btn btn-secondary btn-small" onclick="showStats()">
+                        📊 Estatísticas
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="main-content" id="main-content">
+            <!-- Welcome message for onboarding -->
+            <div class="welcome-section" id="welcome-section" style="display: none;">
+                <h2>🎉 Bem-vindo ao Book Quiz!</h2>
+                <p>Para começar, precisamos configurar suas preferências de leitura.</p>
+                <button class="btn btn-primary" onclick="window.location.href='/onboarding'">
+                    🚀 Configurar Perfil
+                </button>
+            </div>
+
+            <!-- Books selection -->
+            <div class="books-section" id="books-section">
+                <div class="section-header">
+                    <h2>📚 Seus Livros Disponíveis</h2>
+                    <p>Selecione um livro para fazer o quiz. Só aparecem livros que já marcou como lidos.</p>
+                    <button class="btn btn-secondary btn-small" onclick="window.location.href='/onboarding'">
+                        ⚙️ Editar Livros
+                    </button>
+                </div>
+                
+                <div class="books-by-category" id="available-books">
+                    <!-- Available books will be loaded here -->
+                </div>
+            </div>
+            
+
+        </main>
+
+        <!-- Quiz interface (hidden initially) -->
+        <div class="quiz-container" id="quiz-container" style="display: none;">
+            <!-- Quiz header -->
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span id="question-counter">1/50</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="quiz-stats">
+                    <div class="stat">
+                        <span class="label">Tempo:</span>
+                        <span class="value" id="timer">00:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Estrelas:</span>
+                        <span class="value">⭐ <span id="star-counter">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz content -->
+            <div class="quiz-content">
+                <h2 id="question-text"></h2>
+                
+                <div class="options" id="options">
+                    <!-- Options will be populated here -->
+                </div>
+                
+                <button id="submit-btn" class="btn btn-primary" disabled>
+                    Submeter Resposta
+                </button>
+                
+                <!-- Context panel (hidden initially) -->
+                <div class="context-panel" id="context-panel" style="display: none;">
+                    <div class="context-content">
+                        <h4>💡 Contexto e Explicação</h4>
+                        <p id="context-text"></p>
+                        <p class="context-reference"><strong>Referência:</strong> <span id="context-reference"></span></p>
+                        <button id="next-btn" class="btn btn-primary">
+                            Próxima Pergunta →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exit button -->
+            <button id="exit-quiz-btn" class="btn-exit">Sair do Quiz</button>
+        </div>
+
+        <!-- Results modal -->
+        <div class="modal" id="results-modal" style="display: none;">
+            <div class="modal-content">
+                <h2 id="results-title">Quiz Concluído!</h2>
+                <div class="results-summary">
+                    <div class="result-score">
+                        <span class="score-label">Pontuação Final</span>
+                        <span class="score-value" id="final-score">0%</span>
+                    </div>
+                    <div class="result-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Respostas Corretas:</span>
+                            <span class="detail-value" id="correct-answers">0/30</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Estrelas Ganhas:</span>
+                            <span class="detail-value">⭐ <span id="stars-earned">0</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Sequência Máxima:</span>
+                            <span class="detail-value" id="max-streak">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Tempo Total:</span>
+                            <span class="detail-value" id="total-time">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="returnToHome()">
+                        📚 Voltar aos Livros
+                    </button>
+                    <button class="btn btn-secondary" onclick="tryAgain()">
+                        🔄 Tentar Novamente
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats modal -->
+        <div class="modal" id="stats-modal" style="display: none;">
+            <div class="modal-content">
+                <h2>📊 Suas Estatísticas</h2>
+                <div class="stats-grid" id="stats-content">
+                    <!-- Stats will be loaded here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="closeStats()">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Star animation overlay -->
+        <div class="star-overlay" id="star-overlay">
+            <div class="star-animation">⭐</div>
+            <div class="star-message">+1 Estrela!</div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    
+    <!-- PWA Installation -->
+    <script>
+      // Register service worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+      
+      // PWA install prompt
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Show install button
+        const installButton = document.createElement('button');
+        installButton.textContent = '📱 Install App';
+        installButton.className = 'btn btn-primary install-btn';
+        installButton.onclick = async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log(`User response to the install prompt: ${outcome}`);
+            deferredPrompt = null;
+            installButton.remove();
+          }
+        };
+        
+        // Add to header if it exists
+        const header = document.querySelector('.app-header .header-content');
+        if (header) {
+          header.appendChild(installButton);
+        }
+      });
+    </script>
+</body>
+</html>

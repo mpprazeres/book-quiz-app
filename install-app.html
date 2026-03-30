@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalar Book Quiz App</title>
+    <meta name="description" content="Instale o Book Quiz App no seu dispositivo">
+    <meta name="theme-color" content="#38bdf8">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container { 
+            max-width: 400px; 
+            width: 100%;
+            background: rgba(255,255,255,0.1); 
+            backdrop-filter: blur(20px);
+            padding: 40px 30px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            text-align: center;
+        }
+        
+        .app-icon { 
+            font-size: 80px; 
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        
+        .install-btn { 
+            background: #38bdf8; 
+            color: white; 
+            border: none; 
+            padding: 15px 25px; 
+            border-radius: 15px; 
+            font-size: 16px; 
+            font-weight: 600;
+            cursor: pointer; 
+            margin: 8px;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 200px;
+            justify-content: center;
+        }
+        
+        .install-btn:hover { 
+            background: #0284c7; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+        }
+        
+        .install-btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 6px 20px rgba(255,255,255,0.2);
+        }
+        
+        .steps {
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .steps h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .step { 
+            margin: 12px 0; 
+            padding: 12px 15px; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 10px;
+            border-left: 3px solid #38bdf8;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .device-info {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 10px;
+            font-size: 14px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .status {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .status.success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        
+        .status.warning {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+        
+        .qr-code {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            opacity: 0.7;
+            line-height: 1.4;
+        }
+        
+        .hidden { display: none; }
+        
+        @media (max-width: 480px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 1.8rem; }
+            .install-btn { min-width: 180px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-icon">📚</div>
+        <h1>Book Quiz</h1>
+        <p class="subtitle">Teste sua compreensão de leitura com quizzes inteligentes!</p>
+        
+        <div id="status-container"></div>
+        
+        <div id="install-buttons">
+            <button class="install-btn" onclick="installPWA()" id="install-pwa-btn">
+                📱 Instalar App
+            </button>
+            
+            <button class="install-btn btn-secondary" onclick="openApp()">
+                🌐 Abrir no Browser
+            </button>
+        </div>
+        
+        <div class="steps">
+            <h3>Como Instalar:</h3>
+            <div class="step" id="step-android">
+                <strong>Android:</strong> Toque "Instalar App" ou Menu (⋮) → "Adicionar à tela inicial"
+            </div>
+            <div class="step" id="step-ios">
+                <strong>iOS:</strong> Toque Partilhar <span style="font-size: 16px;">⬆️</span> → "Adicionar ao Ecrã Principal"
+            </div>
+            <div class="step" id="step-desktop">
+                <strong>Desktop:</strong> Clique no ícone de instalação na barra de endereços
+            </div>
+        </div>
+        
+        <!-- QR Code for easy sharing -->
+        <div id="qr-section" class="hidden">
+            <div class="qr-code">
+                <canvas id="qr-canvas"></canvas>
+            </div>
+            <p>Escaneie para instalar noutros dispositivos</p>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Funciona em:</strong> Android, iOS, Windows, Mac, Linux</p>
+            <p><strong>Características:</strong> Offline, Notificações, Sincronização</p>
+        </div>
+    </div>
+    
+    <script>
+        // PWA Installation Logic
+        let deferredPrompt;
+        let isInstalled = false;
+        
+        // Check if app is already installed
+        window.addEventListener('appinstalled', (evt) => {
+            isInstalled = true;
+            showStatus('App instalado com sucesso! 🎉', 'success');
+        });
+        
+        // Capture the PWA install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallButton();
+        });
+        
+        // Detect device type and show appropriate instructions
+        window.addEventListener('load', () => {
+            detectDeviceAndSetup();
+            checkAppStatus();
+        });
+        
+        function detectDeviceAndSetup() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isAndroid = /Android/.test(navigator.userAgent);
+            const isMobile = isIOS || isAndroid;
+            
+            // Hide irrelevant steps
+            if (isIOS) {
+                document.getElementById('step-android').style.display = 'none';
+                document.getElementById('step-desktop').style.display = 'none';
+            } else if (isAndroid) {
+                document.getElementById('step-ios').style.display = 'none';
+                document.getElementById('step-desktop').style.display = 'none';
+            } else {
+                document.getElementById('step-android').style.display = 'none';
+                document.getElementById('step-ios').style.display = 'none';
+            }
+            
+            // Show device-specific status
+            if (isMobile) {
+                showStatus(`Dispositivo ${isIOS ? 'iOS' : 'Android'} detectado`, 'success');
+            } else {
+                showStatus('Desktop detectado - App disponível!', 'success');
+            }
+        }
+        
+        function showInstallButton() {
+            const btn = document.getElementById('install-pwa-btn');
+            btn.style.background = '#10b981';
+            btn.innerHTML = '⬇️ Instalar Agora';
+        }
+        
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showStatus('Instalação iniciada... 🚀', 'success');
+                    } else {
+                        showStatus('Pode instalar mais tarde usando as instruções acima', 'warning');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                // Fallback instructions
+                showInstallInstructions();
+            }
+        }
+        
+        function showInstallInstructions() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isAndroid = /Android/.test(navigator.userAgent);
+            
+            if (isIOS) {
+                showStatus('Toque no botão de Partilha ⬆️ e depois "Adicionar ao Ecrã Principal"', 'warning');
+            } else if (isAndroid) {
+                showStatus('Toque no menu (⋮) e depois "Adicionar à tela inicial"', 'warning');
+            } else {
+                openApp();
+            }
+        }
+        
+        function openApp() {
+            // Try different localhost addresses
+            const urls = [
+                'http://localhost:4002',
+                'http://127.0.0.1:4002',
+                window.location.origin.replace(window.location.port, '4002')
+            ];
+            
+            // Try each URL
+            let opened = false;
+            urls.forEach((url, index) => {
+                setTimeout(() => {
+                    if (!opened) {
+                        const newWindow = window.open(url, '_blank');
+                        if (newWindow) {
+                            opened = true;
+                            showStatus('App aberto numa nova janela! 🎉', 'success');
+                        }
+                    }
+                }, index * 500);
+            });
+            
+            if (!opened) {
+                showStatus('Certifique-se que o servidor está a correr na porta 4002', 'warning');
+            }
+        }
+        
+        function checkAppStatus() {
+            // Check if the app server is reachable
+            fetch('http://localhost:4002/api/user')
+                .then(response => {
+                    if (response.ok) {
+                        showStatus('Servidor do app está online! ✅', 'success');
+                    } else {
+                        throw new Error('Server not responding');
+                    }
+                })
+                .catch(error => {
+                    showStatus('⚠️ Certifique-se que o servidor está a correr (PORT=4002 npm start)', 'warning');
+                });
+        }
+        
+        function showStatus(message, type) {
+            const container = document.getElementById('status-container');
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status ${type}`;
+            statusDiv.innerHTML = message;
+            container.appendChild(statusDiv);
+            
+            // Remove after 5 seconds for warnings, keep success messages
+            if (type === 'warning') {
+                setTimeout(() => {
+                    if (statusDiv.parentNode) {
+                        statusDiv.parentNode.removeChild(statusDiv);
+                    }
+                }, 5000);
+            }
+        }
+        
+        // Check if running in standalone mode (already installed)
+        if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
+            document.body.innerHTML = `
+                <div class="container">
+                    <div class="app-icon">🎉</div>
+                    <h1>App já instalado!</h1>
+                    <p class="subtitle">O Book Quiz está instalado e pronto a usar.</p>
+                    <button class="install-btn" onclick="window.location.href='http://localhost:4002'">
+                        🚀 Abrir App
+                    </button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

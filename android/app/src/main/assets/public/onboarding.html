@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Book Quiz - Configuração Inicial</title>
+    <link rel="stylesheet" href="css/onboarding.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>📚 Book Quiz</h1>
+            <p class="subtitle">Configure suas preferências de leitura</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Interesses</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Livros Lidos</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Pronto!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Category Selection -->
+            <div class="step-content active" id="step-interests">
+                <div class="step-header">
+                    <h2>🎯 Quais são as suas áreas de interesse?</h2>
+                    <p>Selecione as categorias que mais lhe interessam. Isso nos ajudará a mostrar os livros mais relevantes.</p>
+                </div>
+                
+                <div class="categories-grid" id="categories-container">
+                    <!-- Categories will be loaded here -->
+                </div>
+                
+                <div class="step-actions">
+                    <button id="btn-interests-next" class="btn btn-primary" disabled>
+                        Continuar <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Books Read Selection -->
+            <div class="step-content" id="step-books">
+                <div class="step-header">
+                    <h2>📚 Quais livros já leu?</h2>
+                    <p>Marque os livros que já leu das categorias selecionadas. Só poderá fazer quiz dos livros marcados.</p>
+                </div>
+                
+                <div class="books-by-category" id="books-container">
+                    <!-- Books will be loaded here -->
+                </div>
+                
+                <div class="step-actions">
+                    <button id="btn-books-back" class="btn btn-secondary">
+                        ← Voltar
+                    </button>
+                    <button id="btn-books-next" class="btn btn-primary" disabled>
+                        Finalizar Setup <span class="btn-arrow">🎉</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Completion -->
+            <div class="step-content" id="step-complete">
+                <div class="completion-content">
+                    <div class="completion-icon">🎊</div>
+                    <h2>Configuração Completa!</h2>
+                    <p>Seu perfil está configurado. Agora pode começar a fazer quizzes dos livros que já leu.</p>
+                    
+                    <div class="setup-summary" id="setup-summary">
+                        <!-- Summary will be loaded here -->
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button id="btn-start-quiz" class="btn btn-primary btn-large">
+                            🚀 Começar a Fazer Quizzes!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+    </div>
+
+    <script src="js/onboarding.js"></script>
+</body>
+</html>
