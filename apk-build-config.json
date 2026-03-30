@@ -1,0 +1,29 @@
+{
+  "appName": "BookQuiz",
+  "packageName": "com.bookquiz.app",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "description": "Test your reading comprehension with intelligent book quizzes",
+  "author": "Marco Prazeres",
+  "orientation": "portrait",
+  "theme": "light",
+  "icon": "./client/manifest.json",
+  "splash": {
+    "backgroundColor": "#38bdf8",
+    "textColor": "#ffffff",
+    "text": "BookQuiz"
+  },
+  "permissions": [
+    "INTERNET",
+    "ACCESS_NETWORK_STATE",
+    "WRITE_EXTERNAL_STORAGE",
+    "READ_EXTERNAL_STORAGE"
+  ],
+  "webview": {
+    "url": "file:///android_asset/www/index.html",
+    "allowFileAccess": true,
+    "allowUniversalAccessFromFileURLs": true,
+    "allowFileAccessFromFileURLs": true,
+    "mixedContentMode": "MIXED_CONTENT_COMPATIBILITY_MODE"
+  }
+}

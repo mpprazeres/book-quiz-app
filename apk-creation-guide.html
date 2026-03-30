@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 BookQuiz - Create APK</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 50%, #0ea5e9 100%);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        h1 { color: #0ea5e9; text-align: center; }
+        .method {
+            background: rgba(56, 189, 248, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #38bdf8;
+        }
+        .method h3 { margin-top: 0; color: #0ea5e9; }
+        .url-box {
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 18px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 5px;
+            font-weight: 600;
+        }
+        .btn:hover { background: #0ea5e9; }
+        .steps { counter-reset: step; }
+        .steps li {
+            counter-increment: step;
+            margin: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #38bdf8;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Create BookQuiz APK</h1>
+        
+        <div class="url-box">
+            <strong>Your App URL:</strong><br>
+            <span id="app-url">Loading...</span>
+        </div>
+        
+        <div class="method">
+            <h3>🎯 Method 1: PWA2APK (Fastest - 2 minutes)</h3>
+            <ol class="steps">
+                <li>Click the button below to open PWA2APK</li>
+                <li>Enter your app URL in the website field</li>
+                <li>App Name: <strong>BookQuiz</strong></li>
+                <li>Package: <strong>com.bookquiz.app</strong></li>
+                <li>Click "Generate APK" and wait 1-2 minutes</li>
+                <li>Download your APK file!</li>
+            </ol>
+            <a href="https://pwa2apk.com" target="_blank" class="btn">🚀 Open PWA2APK</a>
+        </div>
+        
+        <div class="method">
+            <h3>🏢 Method 2: PWABuilder (Microsoft)</h3>
+            <ol class="steps">
+                <li>Click the button below to open PWABuilder</li>
+                <li>Enter your app URL and click "Start"</li>
+                <li>Wait for the app analysis to complete</li>
+                <li>Click "Package For Stores"</li>
+                <li>Select "Android" and download the package</li>
+            </ol>
+            <a href="https://www.pwabuilder.com" target="_blank" class="btn">🏢 Open PWABuilder</a>
+        </div>
+        
+        <div class="method">
+            <h3>⚡ Method 3: AppsGeyser (Simple)</h3>
+            <ol class="steps">
+                <li>Click the button below to open AppsGeyser</li>
+                <li>Choose "Website" as the app type</li>
+                <li>Enter your app URL</li>
+                <li>Customize the app details</li>
+                <li>Create and download APK</li>
+            </ol>
+            <a href="https://www.appsgeyser.com" target="_blank" class="btn">⚡ Open AppsGeyser</a>
+        </div>
+        
+        <div style="background: rgba(34, 197, 94, 0.1); padding: 15px; border-radius: 8px; margin-top: 30px;">
+            <h3>✅ Tips for Success:</h3>
+            <ul>
+                <li>Make sure your server is running before creating APK</li>
+                <li>Use the exact URL shown above</li>
+                <li>PWA2APK is usually the fastest and most reliable</li>
+                <li>The generated APK will work offline after installation</li>
+                <li>Test the APK on your device before distribution</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Get the current URL and construct app URL
+        const currentURL = window.location.origin;
+        const appURL = currentURL.replace(/:\d+/, ':4005'); // Assume server runs on port 4005
+        document.getElementById('app-url').textContent = appURL;
+        
+        // Copy URL to clipboard when clicked
+        document.getElementById('app-url').addEventListener('click', function() {
+            navigator.clipboard.writeText(appURL).then(function() {
+                alert('URL copied to clipboard!');
+            });
+        });
+    </script>
+</body>
+</html>

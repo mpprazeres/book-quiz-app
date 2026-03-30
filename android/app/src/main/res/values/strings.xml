@@ -1,31 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Book Quiz</string>
-    <string name="app_subtitle">Reading Comprehension Tests</string>
-    <string name="version_info">Version 1.0.0</string>
-    
-    <!-- Error messages -->
-    <string name="error_network">No internet connection</string>
-    <string name="error_loading">Error loading content</string>
-    <string name="offline_mode">Offline Mode - Limited functionality</string>
-    
-    <!-- Actions -->
-    <string name="retry">Retry</string>
-    <string name="share">Share</string>
-    <string name="refresh">Refresh</string>
-    
-    <!-- Notifications -->
-    <string name="notification_channel_name">Quiz Reminders</string>
-    <string name="notification_channel_description">Daily quiz reminders and achievements</string>
-    
-    <!-- Permissions -->
-    <string name="permission_notification_title">Enable Notifications</string>
-    <string name="permission_notification_message">Get reminded about daily quizzes and celebrate your achievements!</string>
-    
-    <!-- Sharing -->
-    <string name="share_score_title">I scored %1$d%% on the %2$s quiz!</string>
-    <string name="share_score_text">Test your reading comprehension with Book Quiz app: %1$s</string>
-    
-    <!-- Offline -->
-    <string name="offline_title">You\'re Offline</string>
-    <string name="offline_message">Some features may not be available. Connect to the internet for the full experience.</string>
+    <string name="app_name">BookQuiz</string>
+    <string name="title_activity_main">BookQuiz</string>
+    <string name="package_name">com.bookquiz.app</string>
+    <string name="custom_url_scheme">com.bookquiz.app</string>
 </resources>

@@ -215,15 +215,15 @@ class QuizApp {
       
       const questions = await questionsResponse.json();
       
-      if (questions.length < 50) {
-        this.showError(`Este livro tem apenas ${questions.length} perguntas. Mínimo necessário: 50.`);
+      if (questions.length < 30) {
+        this.showError(`Este livro tem apenas ${questions.length} perguntas. Mínimo necessário: 30.`);
         return;
       }
       
       // Initialize quiz
       this.currentQuiz = {
         bookId,
-        questions: questions.slice(0, 50), // Ensure exactly 50 questions
+        questions: questions.slice(0, 30), // Ensure exactly 30 questions
         startTime: Date.now()
       };
       
@@ -253,9 +253,9 @@ class QuizApp {
     
     // Update progress
     document.getElementById('question-counter').textContent = 
-      `${this.currentQuestionIndex + 1}/50`;
+      `${this.currentQuestionIndex + 1}/30`;
     document.getElementById('progress-fill').style.width = 
-      `${((this.currentQuestionIndex + 1) / 50) * 100}%`;
+      `${((this.currentQuestionIndex + 1) / 30) * 100}%`;
     
     // Clean question text (remove numbering)
     let cleanQuestion = question.question;
@@ -393,7 +393,7 @@ class QuizApp {
   nextQuestion() {
     this.currentQuestionIndex++;
     
-    if (this.currentQuestionIndex < 50) {
+    if (this.currentQuestionIndex < 30) {
       this.displayQuestion();
     } else {
       this.finishQuiz();
