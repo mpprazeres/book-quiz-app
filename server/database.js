@@ -281,41 +281,22 @@ function getOrCreateUser(sessionId) {
         } else {
           // Criar novo utilizador
           const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-          // Auto-setup para novos utilizadores
-          const defaultCategories = ['economics', 'philosophy', 'business'];
-          const defaultBooks = [
-            'the_prince_niccol',
-            'meditations_aurelius', 
-            'atomic_habits_james',
-            'good_to_great',
-            'bureaucracy_ludwig',
-            'principles_for_navigating_big__autor'
-          ];
-          
           db.run(
-            'INSERT INTO users (id, session_id, onboarding_completed, selected_categories) VALUES (?, ?, ?, ?)',
-            [userId, sessionId, 1, JSON.stringify(defaultCategories)],
+            'INSERT INTO users (id, session_id) VALUES (?, ?)',
+            [userId, sessionId],
             function(err) {
               if (err) {
                 reject(err);
-                return;
+              } else {
+                resolve({
+                  id: userId,
+                  session_id: sessionId,
+                  onboarding_completed: false,
+                  selected_categories: null,
+                  total_quizzes: 0,
+                  total_score: 0
+                });
               }
-              
-              // Adicionar livros padrão para o utilizador
-              const stmt = db.prepare('INSERT INTO user_books_read (user_id, book_id, marked_at) VALUES (?, ?, datetime("now"))');
-              defaultBooks.forEach(bookId => {
-                stmt.run(userId, bookId);
-              });
-              stmt.finalize();
-              
-              resolve({
-                id: userId,
-                session_id: sessionId,
-                onboarding_completed: true,
-                selected_categories: JSON.stringify(defaultCategories),
-                total_quizzes: 0,
-                total_score: 0
-              });
             }
           );
         }
